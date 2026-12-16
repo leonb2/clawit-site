@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clawit! – Ein Griff am Tag</title>
-<meta name="description" content="Clawit! ist der tägliche Greifautomat mit echter Physik. Gewinne Preise und bau dir deine eigene Sammlung. Ab 3. Dezember 2026 für iPhone und Android.">
+<meta name="description" content="Clawit! ist der tägliche Greifautomat mit echter Physik. Gewinne Preise und bau dir deine eigene Sammlung. Kostenlos für iPhone, iPad und Android.">
 <meta name="theme-color" content="#1E0814">
 <meta property="og:title" content="Clawit! – Ein Griff am Tag">
-<meta property="og:description" content="Der tägliche Greifautomat mit echter Physik. Ab 3. Dezember 2026.">
+<meta property="og:description" content="Der tägliche Greifautomat mit echter Physik. Kostenlos für iPhone, iPad und Android.">
 <meta property="og:image" content="https://leonb2.github.io/clawit-site/assets/clawit-arcade.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -73,19 +73,12 @@
   .hero p { margin: 16px auto 0; max-width: 34em; color: var(--muted); font-size: clamp(18px, 2.2vw, 22px); text-wrap: balance; }
 
   .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 30px; }
-  .pill {
-    min-width: 224px; padding: 15px 28px 14px; border-radius: 28px; font-weight: 700; font-size: 19px; text-align: center;
-  }
-  .pill.main { background: linear-gradient(var(--peach-top), var(--peach-bottom)); color: var(--peach-ink);
-               box-shadow: 0 5px 0 var(--peach-edge); }
-  .pill.side { background: linear-gradient(var(--plum-top), var(--plum-bottom)); color: var(--ink);
-               box-shadow: 0 5px 0 var(--plum-edge); }
-  /* Not links until launch, so no pointer cursor: a hover or tap only makes them wobble. */
-  .pill.wobble { animation: wobble .5s ease-in-out; }
-  @keyframes wobble {
-    0%, 100% { transform: rotate(0); } 20% { transform: rotate(-3deg) scale(1.03); }
-    45% { transform: rotate(2.5deg) scale(1.03); } 70% { transform: rotate(-1.5deg); } 85% { transform: rotate(.8deg); }
-  }
+  /* The official badges, unaltered (both stores forbid recolouring or animating them): one height for the visible
+     badge, the transparent padding of Google's PNG trimmed off. */
+  .stores a { display: block; line-height: 0; border-radius: 10px; transition: transform .12s; }
+  .stores a:hover { transform: translateY(-2px); }
+  .stores a:active { transform: translateY(1px); }
+  .stores img { height: 56px; width: auto; }
   .date { margin-top: 18px; font-weight: 600; font-size: 15px; color: #FFFFFFB0; }
 
   /* The channels: plain links with inline icons, so the page loads nothing from the platforms. */
@@ -126,6 +119,7 @@
 
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 80px;
            padding-top: 28px; border-top: 1px solid #FF8A6B33; font-size: 14px; color: var(--muted); }
+  footer .legal { flex-basis: 100%; font-size: 12px; color: var(--muted); }
   footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 600; }
 
   /* Lava drops and bubbles, like the game's screens: decoration only. */
@@ -142,7 +136,7 @@
                    transition: translate .8s cubic-bezier(.2, .8, .2, 1); }
   .drop.peach { --d: 28px; } .drop.plum { --d: -22px; } .bubble { --d: 44px; }
   @media (prefers-reduced-motion: reduce) {
-    .drop, .bubble, .pill.wobble { animation: none; }
+    .drop, .bubble { animation: none; }
     .drop, .bubble { translate: none; }
     .shot img { transform: none !important; }
   }
@@ -155,7 +149,7 @@
     .drop.plum { width: 120px; right: -56px; }
     .bubble { display: none; }
     .tafel { padding: 20px 30px 24px; border-radius: 26px; }
-    .pill { min-width: 0; flex: 1 1 200px; }
+    .stores img { height: 48px; }
   }
 
   [lang="en"] .de, [lang="de"] .en { display: none; }
@@ -183,13 +177,17 @@
         <span class="de">Der tägliche Greifautomat mit echter Physik. Gewinne Preise und bau dir deine eigene Sammlung.</span>
         <span class="en">The daily claw machine with real physics. Win prizes and build a collection of your own.</span>
       </p>
-      <!-- Until launch these are labels, not links. On 3 December they become the official App Store and
-           Google Play badges (both stores require their own artwork for a download link). -->
       <div class="stores">
-        <span class="pill main"><span class="de">Bald im App Store</span><span class="en">Soon on the App Store</span></span>
-        <span class="pill side"><span class="de">Bald bei Google Play</span><span class="en">Soon on Google Play</span></span>
+        <a href="https://apps.apple.com/app/id6832737465" target="_blank" rel="noopener">
+          <img class="de" src="assets/app-store-de.svg" alt="Laden im App Store">
+          <img class="en" src="assets/app-store-en.svg" alt="Download on the App Store">
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=de.leonbantin.clawitapp" target="_blank" rel="noopener">
+          <img class="de" src="assets/google-play-de.png" alt="Jetzt bei Google Play">
+          <img class="en" src="assets/google-play-en.png" alt="Get it on Google Play">
+        </a>
       </div>
-      <div class="date"><span class="de">Ab 3. Dezember 2026</span><span class="en">From 3 December 2026</span></div>
+      <div class="date"><span class="de">Kostenlos für iPhone, iPad und Android</span><span class="en">Free on iPhone, iPad and Android</span></div>
       <div class="social">
         <span class="label"><span class="de">Folge Clawit</span><span class="en">Follow Clawit</span></span>
         <nav>
@@ -243,6 +241,7 @@
       <a href="imprint/"><span class="de">Impressum</span><span class="en">Imprint</span></a>
       <a href="mailto:clawit.app@gmail.com">clawit.app@gmail.com</a>
     </nav>
+    <small class="legal"><span class="de">Apple und das Apple-Logo sind Marken von Apple Inc. App Store ist eine Dienstleistungsmarke von Apple Inc. Google Play und das Google Play-Logo sind Marken von Google LLC.</span><span class="en">Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</span></small>
   </footer>
 </div>
 
@@ -268,13 +267,6 @@
     });
   })();
 
-  // Store pills wobble on hover (mouse) or tap (touch); restarting the class replays the animation.
-  document.querySelectorAll(".pill").forEach(function (p) {
-    function wobble() { p.classList.remove("wobble"); void p.offsetWidth; p.classList.add("wobble"); }
-    p.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") wobble(); });
-    p.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") wobble(); });
-    p.addEventListener("animationend", function () { p.classList.remove("wobble"); });
-  });
   // Lets iOS Safari show :active on the links and language buttons.
   document.addEventListener("touchstart", function () {}, { passive: true });
 
