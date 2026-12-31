@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clawit! – Ein Griff am Tag</title>
+<title>Clawit! – 7 Griffe am Tag</title>
 <meta name="description" content="Clawit! ist der tägliche Greifautomat mit echter Physik. Gewinne Preise und bau dir deine eigene Sammlung. Kostenlos für iPhone, iPad und Android.">
 <meta name="theme-color" content="#1E0814">
-<meta property="og:title" content="Clawit! – Ein Griff am Tag">
+<meta property="og:title" content="Clawit! – 7 Griffe am Tag">
 <meta property="og:description" content="Der tägliche Greifautomat mit echter Physik. Kostenlos für iPhone, iPad und Android.">
 <meta property="og:image" content="https://leonb2.github.io/clawit-site/assets/clawit-arcade.jpg">
 <meta property="og:type" content="website">
@@ -152,7 +152,15 @@
     .stores img { height: 48px; }
   }
 
-  [lang="en"] .de, [lang="de"] .en { display: none; }
+  :root:not([lang="de"]) .de, :root:not([lang="en"]) .en, :root:not([lang="ja"]) .ja { display: none; }
+
+  /* Japanese has no spaces to break at: headlines break at the punctuation, .nb keeps a word whole. The glyphs come
+     from the device's own font (a Japanese web font is megabytes). */
+  [lang="ja"] body { font-family: "Nunito Sans", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+                     line-height: 1.6; line-break: strict; }
+  [lang="ja"] .hero h2, [lang="ja"] .card h3 { word-break: keep-all; line-height: 1.3; }
+  [lang="ja"] .hero h2 { font-size: clamp(32px, 5.4vw, 54px); }
+  .nb { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -165,31 +173,35 @@
 
   <div class="lang" role="group" aria-label="Sprache / Language">
     <button type="button" data-lang="de" aria-pressed="true">DE</button> ·
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button> ·
+    <button type="button" data-lang="ja" aria-pressed="false" lang="ja" aria-label="日本語">JA</button>
   </div>
 
   <header class="tafel"><h1>CLAWIT!</h1></header>
 
   <main>
     <section class="hero">
-      <h2><span class="de">Ein Griff am Tag.</span><span class="en">One grab a day.</span></h2>
+      <h2><span class="de">7 Griffe am Tag.</span><span class="en">7 grabs a day.</span><span class="ja">毎日7回、<wbr>無料で遊べる。</span></h2>
       <p>
         <span class="de">Der tägliche Greifautomat mit echter Physik. Gewinne Preise und bau dir deine eigene Sammlung.</span>
         <span class="en">The daily claw machine with real physics. Win prizes and build a collection of your own.</span>
+        <span class="ja"><span class="nb">本物さながらの</span><span class="nb">動きが楽しめる</span><span class="nb">クレーンゲーム。</span><span class="nb">3D景品を集めて、</span><span class="nb">自分だけの</span><span class="nb">展示棚に飾ろう。</span></span>
       </p>
       <div class="stores">
         <a href="https://apps.apple.com/app/id6832737465" target="_blank" rel="noopener">
           <img class="de" src="assets/app-store-de.svg" alt="Laden im App Store">
           <img class="en" src="assets/app-store-en.svg" alt="Download on the App Store">
+          <img class="ja" src="assets/app-store-ja.svg" alt="App Storeからダウンロード">
         </a>
         <a href="https://play.google.com/store/apps/details?id=de.leonbantin.clawitapp" target="_blank" rel="noopener">
           <img class="de" src="assets/google-play-de.png" alt="Jetzt bei Google Play">
           <img class="en" src="assets/google-play-en.png" alt="Get it on Google Play">
+          <img class="ja" src="assets/google-play-ja.png" alt="Google Playで手に入れよう">
         </a>
       </div>
-      <div class="date"><span class="de">Kostenlos für iPhone, iPad und Android</span><span class="en">Free on iPhone, iPad and Android</span></div>
+      <div class="date"><span class="de">Kostenlos für iPhone, iPad und Android</span><span class="en">Free on iPhone, iPad and Android</span><span class="ja"><span class="nb">iPhone・iPad・Androidで</span><span class="nb">無料配信中</span><span class="nb">（アプリ内課金あり）</span></span></div>
       <div class="social">
-        <span class="label"><span class="de">Folge Clawit</span><span class="en">Follow Clawit</span></span>
+        <span class="label"><span class="de">Folge Clawit</span><span class="en">Follow Clawit</span><span class="ja">Clawitをフォロー</span></span>
         <nav>
           <a href="https://www.tiktok.com/@clawitgame/" target="_blank" rel="noopener" aria-label="TikTok">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
@@ -211,22 +223,25 @@
 
     <section class="cards">
       <article class="card">
-        <span class="chip"><span class="de">PHYSIK</span><span class="en">PHYSICS</span></span>
-        <h3><span class="de">Echte Physik</span><span class="en">Real physics</span></h3>
+        <span class="chip"><span class="de">PHYSIK</span><span class="en">PHYSICS</span><span class="ja">リアル</span></span>
+        <h3><span class="de">Echte Physik</span><span class="en">Real physics</span><span class="ja">転がる、<wbr>すべる、<wbr>崩れる。</span></h3>
         <p><span class="de">Alles im Automaten fällt, rutscht und kippt. Kein Griff ist wie der andere.</span>
-           <span class="en">Everything in the machine tumbles, slides and topples. No two grabs are alike.</span></p>
+           <span class="en">Everything in the machine tumbles, slides and topples. No two grabs are alike.</span>
+           <span class="ja">景品が転がり、山が崩れます。<span class="nb">同じ展開は</span><span class="nb">二度とありません。</span></span></p>
       </article>
       <article class="card">
-        <span class="chip"><span class="de">TÄGLICH</span><span class="en">DAILY</span></span>
-        <h3><span class="de">Jeden Tag neu</span><span class="en">New every day</span></h3>
+        <span class="chip"><span class="de">TÄGLICH</span><span class="en">DAILY</span><span class="ja">日替わり</span></span>
+        <h3><span class="de">Jeden Tag neu</span><span class="en">New every day</span><span class="ja">今日は<wbr>どんな景品？</span></h3>
         <p><span class="de">Täglich andere Preise und ein paar Versuche. Regelmäßig kommen neue Sets dazu.</span>
-           <span class="en">Different prizes and a few tries every day. New sets arrive regularly.</span></p>
+           <span class="en">Different prizes and a few tries every day. New sets arrive regularly.</span>
+           <span class="ja">マシンの中の景品は<span class="nb">毎日入れ替わります。</span><span class="nb">新しいセットも</span><span class="nb">続々登場。</span></span></p>
       </article>
       <article class="card">
-        <span class="chip"><span class="de">FAIR</span><span class="en">FAIR</span></span>
-        <h3><span class="de">Ohne Druck</span><span class="en">No pressure</span></h3>
-        <p><span class="de">Keine Ranglisten, keine Käufe. Nur ein kurzer Moment Spaß am Tag.</span>
-           <span class="en">No leaderboards, no purchases. Just a quick moment of fun each day.</span></p>
+        <span class="chip"><span class="de">FAIR</span><span class="en">FAIR</span><span class="ja">サクッと</span></span>
+        <h3><span class="de">Ohne Druck</span><span class="en">No pressure</span><span class="ja">自分のペースで</span></h3>
+        <p><span class="de">Keine Ranglisten. Nur ein kurzer Moment Spaß am Tag.</span>
+           <span class="en">No leaderboards. Just a quick moment of fun each day.</span>
+           <span class="ja">ランキングはありません。<span class="nb">1日数分、</span><span class="nb">すきま時間に</span><span class="nb">楽しめます。</span></span></p>
       </article>
     </section>
   </main>
@@ -237,28 +252,37 @@
       <a href="https://www.tiktok.com/@clawitgame/" target="_blank" rel="noopener">TikTok</a>
       <a href="https://www.instagram.com/clawitgame/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.youtube.com/@clawitgame/" target="_blank" rel="noopener">YouTube</a>
-      <a href="privacy/"><span class="de">Datenschutz</span><span class="en">Privacy</span></a>
-      <a href="imprint/"><span class="de">Impressum</span><span class="en">Imprint</span></a>
+      <a href="privacy/"><span class="de">Datenschutz</span><span class="en">Privacy</span><span class="ja">プライバシーポリシー（英語）</span></a>
+      <a href="imprint/"><span class="de">Impressum</span><span class="en">Imprint</span><span class="ja">運営者情報（英語）</span></a>
       <a href="mailto:clawit.app@gmail.com">clawit.app@gmail.com</a>
     </nav>
-    <small class="legal"><span class="de">Apple und das Apple-Logo sind Marken von Apple Inc. App Store ist eine Dienstleistungsmarke von Apple Inc. Google Play und das Google Play-Logo sind Marken von Google LLC.</span><span class="en">Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</span></small>
+    <small class="legal"><span class="de">Apple und das Apple-Logo sind Marken von Apple Inc. App Store ist eine Dienstleistungsmarke von Apple Inc. Google Play und das Google Play-Logo sind Marken von Google LLC.</span><span class="en">Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</span><span class="ja">※景品はゲーム内の3Dアイテムです。実物は届きません。<br>Apple、Appleのロゴ、iPhone、iPadは、米国および他の国や地域で登録されたApple Inc.の商標です。iPhoneの商標は、アイホン株式会社のライセンスにもとづき使用されています。App Storeは、Apple Inc.のサービスマークです。Android、Google PlayおよびGoogle Playロゴは、Google LLCの商標です。</span></small>
   </footer>
 </div>
 
 <script>
-  // German for German-speaking browsers, English for everyone else; a pick on the page wins.
+  // German and Japanese for browsers in those languages, English for everyone else; a pick on the page wins.
   (function () {
     var root = document.documentElement, buttons = document.querySelectorAll(".lang button");
+    var titles = { ja: "Clawit!｜毎日7回無料のクレーンゲーム" }, title = document.title;
+    var alts = {
+      de: "Der Clawit-Greifautomat in einer gemütlichen Spielhalle bei Tageslicht",
+      en: "The Clawit claw machine in a cosy arcade room by daylight",
+      ja: "日の光が差し込むゲームセンターに置かれたClawitのクレーンゲーム機"
+    };
+    var legal = document.querySelectorAll('footer a[href^="privacy/"], footer a[href^="imprint/"]');
     function set(lang) {
       root.lang = lang;
+      document.title = titles[lang] || title;
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang); });
-      document.querySelector(".shot img").alt = lang === "de"
-        ? "Der Clawit-Greifautomat in einer gemütlichen Spielhalle bei Tageslicht"
-        : "The Clawit claw machine in a cosy arcade room by daylight";
+      document.querySelector(".shot img").alt = alts[lang];
+      // Privacy and imprint are one page each, German first, English at #en.
+      legal.forEach(function (l) { l.hash = lang === "de" ? "" : "en"; });
     }
     var saved = null;
     try { saved = localStorage.getItem("clawit_lang"); } catch (e) {}
-    set(saved || ((navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en"));
+    var own = (navigator.language || "de").slice(0, 2).toLowerCase();
+    set(alts[saved] ? saved : alts[own] ? own : "en");
     buttons.forEach(function (b) {
       b.addEventListener("click", function () {
         set(b.dataset.lang);
